@@ -46,3 +46,86 @@ Untracked files:
 	terminal-test.txt
 
 === git commit ===
+=== git status ===
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   README.md
+	new file:   background/service-worker.js
+	new file:   content/switcher.css
+	new file:   content/switcher.js
+	new file:   gh-output.txt
+	new file:   icons/icon-128.png
+	new file:   icons/icon-16.png
+	new file:   icons/icon-48.png
+	new file:   manifest.json
+	new file:   options/index.html
+	new file:   options/index.js
+	new file:   options/styles.css
+	new file:   setup-repo.sh
+	new file:   terminal-test.txt
+
+=== git commit ===
+fatal: Unable to create '/Users/ronakguliani/Documents/blazing-tab-switcher-updated_Y1HGK1/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+=== gh auth status ===
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   README.md
+	new file:   background/service-worker.js
+	new file:   content/switcher.css
+	new file:   content/switcher.js
+	new file:   gh-output.txt
+	new file:   icons/icon-128.png
+	new file:   icons/icon-16.png
+	new file:   icons/icon-48.png
+	new file:   manifest.json
+	new file:   options/index.html
+	new file:   options/index.js
+	new file:   options/styles.css
+	new file:   setup-repo.sh
+	new file:   terminal-test.txt
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   gh-output.txt
+
+=== git commit ===
+[main (root-commit) 9589c30] Initial commit: Blazing Tab Switcher extension
+ 14 files changed, 2586 insertions(+)
+ create mode 100644 README.md
+ create mode 100644 background/service-worker.js
+ create mode 100644 content/switcher.css
+ create mode 100644 content/switcher.js
+ create mode 100644 gh-output.txt
+ create mode 100644 icons/icon-128.png
+ create mode 100644 icons/icon-16.png
+ create mode 100644 icons/icon-48.png
+ create mode 100644 manifest.json
+ create mode 100644 options/index.html
+ create mode 100644 options/index.js
+ create mode 100644 options/styles.css
+ create mode 100755 setup-repo.sh
+ create mode 100644 terminal-test.txt
+=== gh auth status ===
+fatal: Unable to create '/Users/ronakguliani/Documents/blazing-tab-switcher-updated_Y1HGK1/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+=== gh auth status ===
