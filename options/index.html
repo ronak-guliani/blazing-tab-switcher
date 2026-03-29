@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blazing Tab Switcher Settings</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="options">
+    <h1>Blazing Tab Switcher</h1>
+    <section class="appearance">
+      <h2>Overlay appearance</h2>
+      <label for="layout-select">Switcher layout</label>
+      <select id="layout-select">
+        <option value="horizontal">Horizontal strip</option>
+        <option value="vertical">Vertical list</option>
+      </select>
+      <label class="toggle" for="thumbnails-toggle">
+        <input id="thumbnails-toggle" type="checkbox">
+        <span>Show tab thumbnails</span>
+      </label>
+      <label for="text-size-select">Tab text size</label>
+      <select id="text-size-select">
+        <option value="small">Small</option>
+        <option value="medium">Medium</option>
+        <option value="large">Large</option>
+      </select>
+      <label for="thumbnail-size-select">Thumbnail size</label>
+      <select id="thumbnail-size-select">
+        <option value="small">Small</option>
+        <option value="medium">Medium</option>
+        <option value="large">Large</option>
+      </select>
+      <label for="max-tabs-input">Max tabs to show</label>
+      <input
+        id="max-tabs-input"
+        type="number"
+        inputmode="numeric"
+        min="1"
+        step="1"
+        placeholder="All tabs"
+      >
+      <p class="hint">
+        Leave max tabs empty to show every tab in MRU order. Thumbnails refresh when a tab becomes active, then stay cached for quick switching.
+      </p>
+      <p class="error" id="error-message" hidden></p>
+    </section>
+  </main>
+  <script src="index.js" type="module"></script>
+</body>
+</html>

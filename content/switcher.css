@@ -1,0 +1,214 @@
+.mru-switcher {
+    all: initial;
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2147483647;
+    pointer-events: none;
+    background-color: rgba(24, 24, 28, 0.16);
+    backdrop-filter: blur(2px);
+    font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    transition:
+        opacity 80ms ease,
+        transform 80ms ease;
+    opacity: 0;
+    --mru-row-font-size: 13px;
+    --mru-thumb-width: 56px;
+    --mru-thumb-height: 36px;
+    --mru-thumb-horizontal-height: 120px;
+    box-sizing: border-box;
+    transform-origin: center center;
+}
+
+.mru-switcher *,
+.mru-switcher *::before,
+.mru-switcher *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 100%;
+    font: inherit;
+    vertical-align: baseline;
+    background: transparent;
+    color: inherit;
+    line-height: inherit;
+}
+
+.mru-switcher--visible {
+    opacity: 1;
+}
+
+.mru-switcher-list {
+    pointer-events: auto;
+    min-width: 280px;
+    max-width: 520px;
+    max-height: 70vh;
+    overflow-y: auto;
+    background-color: rgba(28, 28, 32, 0.92);
+    border-radius: 8px;
+    box-shadow: 0 16px 40px rgba(5, 5, 10, 0.35);
+    padding: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.mru-switcher--horizontal .mru-switcher-list {
+    display: flex;
+    gap: 12px;
+    min-width: 420px;
+    max-width: 80vw;
+    max-height: 50vh;
+    overflow-y: hidden;
+    overflow-x: auto;
+    padding: 16px;
+}
+
+.mru-switcher-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition:
+        transform 60ms ease,
+        background-color 60ms ease;
+    color: rgba(237, 240, 255, 0.86);
+    font-size: var(--mru-row-font-size, 13px);
+    line-height: 1.2;
+    cursor: default;
+}
+
+.mru-switcher--horizontal .mru-switcher-row {
+    flex-direction: column;
+    align-items: stretch;
+    flex: 0 0 180px;
+    width: 180px;
+    min-height: calc(var(--mru-thumb-horizontal-height, 120px) + 36px);
+    padding: 12px;
+    gap: 10px;
+}
+
+.mru-switcher-row__title {
+    flex: 1 1 auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mru-switcher--horizontal .mru-switcher-row__title {
+    white-space: normal;
+    display: -webkit-box;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    font-size: 14px;
+}
+
+.mru-switcher-row:hover {
+    background-color: rgba(68, 84, 255, 0.12);
+}
+
+.mru-switcher-row--active {
+    background-color: rgba(68, 84, 255, 0.2);
+    border: 1px solid rgba(130, 140, 255, 0.32);
+    transform: translateX(4px);
+    color: #ffffff;
+}
+
+.mru-switcher-row--active .mru-switcher-row__title {
+    font-weight: 600;
+}
+
+.mru-switcher--horizontal .mru-switcher-row--active {
+    transform: translateY(-2px);
+}
+
+.mru-switcher-row__thumbnail {
+    flex: 0 0 var(--mru-thumb-width, 52px);
+    width: var(--mru-thumb-width, 52px);
+    height: var(--mru-thumb-height, 32px);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(46, 50, 66, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mru-switcher-row__thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.mru-switcher-row__thumbnail--placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+    color: rgba(226, 232, 255, 0.8);
+    text-transform: uppercase;
+}
+
+.mru-switcher--horizontal .mru-switcher-row__thumbnail {
+    width: 100%;
+    flex: 0 0 var(--mru-thumb-horizontal-height, 120px);
+    height: var(--mru-thumb-horizontal-height, 120px);
+    border-radius: 6px;
+}
+
+.mru-switcher--horizontal .mru-switcher-row--active {
+    border-width: 2px;
+}
+
+.mru-switcher--thumbnails .mru-switcher-row {
+    padding-left: 14px;
+    gap: 12px;
+}
+
+.mru-switcher--horizontal.mru-switcher--thumbnails .mru-switcher-row {
+    padding-left: 12px;
+    gap: 10px;
+}
+
+.mru-switcher-row--current:not(.mru-switcher-row--active) {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px dashed rgba(130, 140, 255, 0.3);
+}
+
+.mru-switcher-row__badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    background: rgba(99, 102, 241, 0.28);
+    color: rgba(226, 232, 255, 0.92);
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.mru-switcher--horizontal .mru-switcher-row__badge {
+    align-self: flex-start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mru-switcher,
+    .mru-switcher-list,
+    .mru-switcher-row {
+        transition: none !important;
+        animation-duration: 0.001ms !important;
+    }
+}
